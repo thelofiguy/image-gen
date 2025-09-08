@@ -95,8 +95,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     welcome_message = (
         "🎨 Welcome to the Custom Image Generator Bot!\n\n"
         "Choose an option to create your custom image:\n\n"
-        "📷 **Upload Photo & Edit**: Upload your photo and I'll blend it with a random image\n"
-        "✏️ **Enter Name & Edit**: Enter a name and I'll create a custom text-based image\n\n"
+        "📷 *Upload Photo & Edit*: Upload your photo and I'll blend it with a random image\n"
+        "✏️ *Enter Name & Edit*: Enter a name and I'll create a custom text-based image\n\n"
         "Select an option below to get started! 👇"
     )
     
@@ -117,7 +117,7 @@ async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     if query.data == 'option_photo':
         USER_STATES[user_id] = UserState.WAITING_FOR_PHOTO
         await query.edit_message_text(
-            "📷 **Photo Upload Mode**\n\n"
+            "📷 *Photo Upload Mode*\n\n"
             "Please upload a photo and I'll blend it with a random image from my collection!\n\n"
             "Send me your photo now 📸",
             parse_mode='Markdown'
@@ -126,7 +126,7 @@ async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     elif query.data == 'option_text':
         USER_STATES[user_id] = UserState.WAITING_FOR_TEXT
         await query.edit_message_text(
-            "✏️ **Text Input Mode**\n\n"
+            "✏️ *Text Input Mode*\n\n"
             "Please enter a name or text that you'd like me to incorporate into a custom image!\n\n"
             "Type your text now ✍️",
             parse_mode='Markdown'
@@ -151,7 +151,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     
     try:
         # Send initial processing message
-        status_message = await update.message.reply_text("🔄 **Processing your image...**\n\n⏳ Step 1/4: Downloading your photo...")
+        status_message = await update.message.reply_text("🔄 Processing your image...\n\n⏳ Step 1/4: Downloading your photo...")
         
         # Get the photo
         photo_file = await update.message.photo[-1].get_file()
@@ -160,7 +160,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         user_photo_url = f"data:image/jpeg;base64,{user_photo_b64}"
         
         # Update status
-        await status_message.edit_text("🔄 **Processing your image...**\n\n✅ Step 1/4: Photo downloaded\n⏳ Step 2/4: Selecting random image...")
+        await status_message.edit_text("🔄 Processing your image...\n\n✅ Step 1/4: Photo downloaded\n⏳ Step 2/4: Selecting random image...")
         
         # Get random image from images/image folder
         random_image_path = get_random_image(IMAGE_FOLDER)
@@ -168,7 +168,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         random_image_url = f"data:image/jpeg;base64,{random_image_b64}"
         
         # Update status
-        await status_message.edit_text("🔄 **Processing your image...**\n\n✅ Step 1/4: Photo downloaded\n✅ Step 2/4: Random image selected\n⏳ Step 3/4: Generating custom image...")
+        await status_message.edit_text("🔄 Processing your image...\n\n✅ Step 1/4: Photo downloaded\n✅ Step 2/4: Random image selected\n⏳ Step 3/4: Generating custom image...")
         
         # Generate image using AI
         system_prompt_image = "replace the main person/subject in the first image with the person from the second image. keep the background and overall composition the same as the original."
@@ -176,7 +176,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
         image_urls = [random_image_url, user_photo_url]
         
         # Update status
-        await status_message.edit_text("🔄 **Processing your image...**\n\n✅ Step 1/4: Photo downloaded\n✅ Step 2/4: Random image selected\n✅ Step 3/4: Custom image generated\n⏳ Step 4/4: Preparing final result...")
+        await status_message.edit_text("🔄 Processing your image...\n\n✅ Step 1/4: Photo downloaded\n✅ Step 2/4: Random image selected\n✅ Step 3/4: Custom image generated\n⏳ Step 4/4: Preparing final result...")
         
         # Call API
         result = await generate_image_with_api(image_urls, system_prompt_image)
@@ -203,7 +203,7 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
             # Send the generated image
             await update.message.reply_photo(
                 photo=image_bytes,
-                caption="🎨 **Your custom image is ready!**\n\n✨ Try @kaba_rasm_tabrik_bot yourself now for more amazing edits!",
+                caption="🎨 *Your custom image is ready!*\n\n✨ Try @kaba_rasm_tabrik_bot yourself now for more amazing edits!",
                 reply_markup=reply_markup,
                 parse_mode='Markdown'
             )
@@ -242,10 +242,10 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             return
         
         # Send initial processing message
-        status_message = await update.message.reply_text("🔄 **Processing your text...**\n\n⏳ Step 1/3: Analyzing your text...")
+        status_message = await update.message.reply_text("🔄 Processing your text...\n\n⏳ Step 1/3: Analyzing your text...")
         
         # Update status
-        await status_message.edit_text("🔄 **Processing your text...**\n\n✅ Step 1/3: Text analyzed\n⏳ Step 2/3: Selecting random image...")
+        await status_message.edit_text("🔄 Processing your text...\n\n✅ Step 1/3: Text analyzed\n⏳ Step 2/3: Selecting random image...")
         
         # Get random image from images/text folder
         random_image_path = get_random_image(TEXT_FOLDER)
@@ -253,7 +253,7 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
         random_image_url = f"data:image/jpeg;base64,{random_image_b64}"
         
         # Update status
-        await status_message.edit_text("🔄 **Processing your text...**\n\n✅ Step 1/3: Text analyzed\n✅ Step 2/3: Random image selected\n⏳ Step 3/3: Generating custom image...")
+        await status_message.edit_text("🔄 Processing your text...\n\n✅ Step 1/3: Text analyzed\n✅ Step 2/3: Random image selected\n⏳ Step 3/3: Generating custom image...")
         
         # Generate image using AI
         system_prompt_text = f"change the text in the image to '{user_input_text}'. strictly keep everything else the same as the original image including colors, style, and layout."
@@ -273,7 +273,7 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             image_bytes = image_response.content
             
             # Create inline keyboard for the result
-            keyboard = [[InlineKeyboardButton("🎨 Try @@kaba_rasm_tabrik_bot yourself!", url="https://t.me/@kaba_rasm_tabrik_bot")]]
+            keyboard = [[InlineKeyboardButton("🎨 Try @kaba_rasm_tabrik_bot yourself!", url="https://t.me/kaba_rasm_tabrik_bot")]]
             reply_markup = InlineKeyboardMarkup(keyboard)
             
             # Delete status message
@@ -282,7 +282,7 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             # Send the generated image
             await update.message.reply_photo(
                 photo=image_bytes,
-                caption="🎨 **Your custom image is ready!**\n\n✨ Try @@kaba_rasm_tabrik_bot yourself now for more amazing edits!",
+                caption="🎨 *Your custom image is ready!*\n\n✨ Try @kaba_rasm_tabrik_bot yourself now for more amazing edits!",
                 reply_markup=reply_markup,
                 parse_mode='Markdown'
             )
