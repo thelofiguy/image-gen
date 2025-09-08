@@ -307,15 +307,15 @@ async def handle_other_messages(update: Update, context: ContextTypes.DEFAULT_TY
         "✏️ Create custom text-based images"
     )
 
-def main() -> None:
-    """Start the bot."""
+def create_application():
+    """Create and configure the telegram application."""
     if not BOT_TOKEN:
         logger.error("BOT_TOKEN environment variable is not set!")
-        return
+        raise ValueError("BOT_TOKEN environment variable is not set!")
     
     if not AIML_API_KEY:
         logger.error("AIML_API_KEY environment variable is not set!")
-        return
+        raise ValueError("AIML_API_KEY environment variable is not set!")
     
     # Create the Application
     application = Application.builder().token(BOT_TOKEN).build()
@@ -327,9 +327,19 @@ def main() -> None:
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))
     application.add_handler(MessageHandler(filters.ALL, handle_other_messages))
     
-    # Run the bot
-    logger.info("Starting bot...")
-    application.run_polling(allowed_updates=Update.ALL_TYPES)
+    return application
+
+def main() -> None:
+    """Start the bot in polling mode (for local development)."""
+    try:
+        application = create_application()
+        
+        # Run the bot
+        logger.info("Starting bot in polling mode...")
+        application.run_polling(allowed_updates=Update.ALL_TYPES)
+    except Exception as e:
+        logger.error(f"Error starting bot: {e}")
+        raise
 
 if __name__ == '__main__':
     main()
