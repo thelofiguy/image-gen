@@ -205,7 +205,6 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
                 photo=image_bytes,
                 caption="🎨 *Your custom image is ready!*\n\n✨ Try @kaba_rasm_tabrik_bot yourself now for more amazing edits!",
                 reply_markup=reply_markup,
-                parse_mode='Markdown'
             )
         else:
             await status_message.edit_text("❌ Sorry, there was an issue generating your image. Please try again with /start")
@@ -284,7 +283,6 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
                 photo=image_bytes,
                 caption="🎨 *Your custom image is ready!*\n\n✨ Try @kaba_rasm_tabrik_bot yourself now for more amazing edits!",
                 reply_markup=reply_markup,
-                parse_mode='Markdown'
             )
         else:
             await status_message.edit_text("❌ Sorry, there was an issue generating your image. Please try again with /start")
