@@ -5,6 +5,9 @@ import threading
 from flask import Flask, request, jsonify
 from telegram import Update
 from bot import create_application
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Configure logging
 logging.basicConfig(

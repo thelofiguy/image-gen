@@ -5,6 +5,9 @@ Simple script to run the Telegram bot with environment variable validation.
 
 import os
 import sys
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def check_env_vars():
     """Check if required environment variables are set."""
